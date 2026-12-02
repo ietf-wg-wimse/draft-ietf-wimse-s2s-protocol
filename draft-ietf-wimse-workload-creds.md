@@ -415,7 +415,7 @@ Teleport - Machine & Workload Identity
 wimsey
 
 * Organization: independent
-* Implementation: <https://github.com/kanywst/wimsey>
+* Implementation: <https://github.com/dyokto/wimsey>
 * Maturity:
     * Workload Identity Token: alpha
     * Workload Identity Certificate: alpha
