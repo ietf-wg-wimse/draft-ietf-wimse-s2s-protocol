@@ -380,7 +380,7 @@ According to RFC 7942, "this will allow reviewers and working groups to assign d
 ## wimsey
 
 * Organization: independent
-* Implementation: <https://github.com/kanywst/wimsey>
+* Implementation: <https://github.com/dyokto/wimsey>
 * Maturity:
     * WIT + HTTP Message Signatures: alpha
 * Coverage: WIT, HTTP Message Signatures, signed responses as per version -08 of the draft
