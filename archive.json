@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-26T06:55:59.397190+00:00",
+  "timestamp": "2026-12-03T23:50:45.353055+00:00",
   "repo": "ietf-wg-wimse/draft-ietf-wimse-s2s-protocol",
   "labels": [
     {
@@ -6923,9 +6923,17 @@
       ],
       "body": "The validation list in workload-creds-03 \u00a75.1.3 has no step for `exp`, although \u00a75.1 makes `exp` required and \u00a79.3.1 relies on it. The WPT list in wpt-02 \u00a72 has the matching step for the WPT.\n\nwit-wpt-go's `ValidateWPT` follows the WIT list and accepts an expired WIT.\n\nSuggest adding: \"The `exp` claim is present and conveys a time that has not passed.\"\n",
       "createdAt": "2026-11-24T15:08:52Z",
-      "updatedAt": "2026-11-24T17:58:08Z",
+      "updatedAt": "2026-12-03T03:12:20Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "girishkvs",
+          "authorAssociation": "NONE",
+          "body": "@kanywst One comment on the suggested wording - I think \"has not passed\" would still accept a WIT at exactly `exp`, while [RFC 7519 Section 4.1.4](https://www.rfc-editor.org/rfc/rfc7519#section-4.1.4) says the current time \"MUST be before the expiration date/time listed in the \"exp\" claim\". \"The `exp` claim is present and the current time is before it.\" would match that, and the WPT list could use the same wording ([wpt L178](https://github.com/ietf-wg-wimse/draft-ietf-wimse-s2s-protocol/blob/ae2acf10cc5523dbe66fc9369dac8c1fb8da1534/draft-ietf-wimse-wpt.md?plain=1#L178)).",
+          "createdAt": "2026-12-03T03:12:20Z",
+          "updatedAt": "2026-12-03T03:12:20Z"
+        }
+      ]
     }
   ],
   "pulls": [
@@ -28223,6 +28231,46 @@
           "body": "",
           "createdAt": "2026-11-20T19:57:58Z",
           "updatedAt": "2026-11-20T19:57:58Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 426,
+      "id": "PR_kwDOLJmm788AAAABTmCWOA",
+      "title": "Update the wimsey implementation URL",
+      "url": "https://github.com/ietf-wg-wimse/draft-ietf-wimse-s2s-protocol/pull/426",
+      "state": "OPEN",
+      "author": "kanywst",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "wimsey moved from `kanywst/wimsey` to `dyokto/wimsey`. Only the Implementation URL changes, in the wimsey entries of draft-ietf-wimse-http-signature and draft-ietf-wimse-workload-creds; the old URL redirects.",
+      "createdAt": "2026-12-02T15:49:17Z",
+      "updatedAt": "2026-12-03T08:55:13Z",
+      "baseRepository": "ietf-wg-wimse/draft-ietf-wimse-s2s-protocol",
+      "baseRefName": "main",
+      "baseRefOid": "ae2acf10cc5523dbe66fc9369dac8c1fb8da1534",
+      "headRepository": "kanywst/draft-ietf-wimse-s2s-protocol",
+      "headRefName": "implementation-status-wimsey-url",
+      "headRefOid": "d412733f755d23dc66360ee3cba9434a43b6f59a",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOLJmm788AAAABb4z88A",
+          "commit": {
+            "abbreviatedOid": "d412733"
+          },
+          "author": "yaronf",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "Approved. However note that http-sig is out of the working group and hopefully soon moves to the RFC Editor, at which point the Implementation Status section will be removed.",
+          "createdAt": "2026-12-03T08:55:12Z",
+          "updatedAt": "2026-12-03T08:55:12Z",
           "comments": []
         }
       ]
