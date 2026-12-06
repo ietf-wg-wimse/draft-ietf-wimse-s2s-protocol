@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-03T23:50:45.353055+00:00",
+  "timestamp": "2026-12-06T05:54:11.400893+00:00",
   "repo": "ietf-wg-wimse/draft-ietf-wimse-s2s-protocol",
   "labels": [
     {
@@ -6923,7 +6923,7 @@
       ],
       "body": "The validation list in workload-creds-03 \u00a75.1.3 has no step for `exp`, although \u00a75.1 makes `exp` required and \u00a79.3.1 relies on it. The WPT list in wpt-02 \u00a72 has the matching step for the WPT.\n\nwit-wpt-go's `ValidateWPT` follows the WIT list and accepts an expired WIT.\n\nSuggest adding: \"The `exp` claim is present and conveys a time that has not passed.\"\n",
       "createdAt": "2026-11-24T15:08:52Z",
-      "updatedAt": "2026-12-03T03:12:20Z",
+      "updatedAt": "2026-12-05T10:39:21Z",
       "closedAt": null,
       "comments": [
         {
@@ -6932,6 +6932,13 @@
           "body": "@kanywst One comment on the suggested wording - I think \"has not passed\" would still accept a WIT at exactly `exp`, while [RFC 7519 Section 4.1.4](https://www.rfc-editor.org/rfc/rfc7519#section-4.1.4) says the current time \"MUST be before the expiration date/time listed in the \"exp\" claim\". \"The `exp` claim is present and the current time is before it.\" would match that, and the WPT list could use the same wording ([wpt L178](https://github.com/ietf-wg-wimse/draft-ietf-wimse-s2s-protocol/blob/ae2acf10cc5523dbe66fc9369dac8c1fb8da1534/draft-ietf-wimse-wpt.md?plain=1#L178)).",
           "createdAt": "2026-12-03T03:12:20Z",
           "updatedAt": "2026-12-03T03:12:20Z"
+        },
+        {
+          "author": "kanywst",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "Agreed, \"the current time is before it\" is better, and the same wording in the WPT list works for me.",
+          "createdAt": "2026-12-05T10:39:21Z",
+          "updatedAt": "2026-12-05T10:39:21Z"
         }
       ]
     }
