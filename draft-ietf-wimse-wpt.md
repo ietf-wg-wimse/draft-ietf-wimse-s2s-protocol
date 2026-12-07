@@ -175,7 +175,7 @@ To validate the WPT in the request, the recipient MUST first validate the WIT as
 * The `typ` JOSE header parameter of the WPT conveys a media type of `wpt+jwt`.
 * The `aud` claim of the WPT matches the target URI, or an acceptable alias or normalization thereof, of the HTTP request
  in which the WPT was received, ignoring any query and fragment parts.
-* The `exp` claim is present and conveys a time that has not passed. WPTs with an expiration time unreasonably
+* The `exp` claim is present and the current time is before it. WPTs with an expiration time unreasonably
  far in the future SHOULD be rejected.
 * The `wth` claim is present and matches the hash of the token value conveyed in the `Workload-Identity-Token` header.
 * It is RECOMMENDED to check that the value of the `jti` claim has not been used before in the time window in which the
