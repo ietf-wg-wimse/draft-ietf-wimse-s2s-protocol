@@ -1,3 +1,4 @@
+<img width="470" height="733" alt="image" src="https://github.com/user-attachments/assets/394edc4f-3d32-4134-ae82-c578329b3926" />
 ---
 title: "WIMSE Workload Credentials"
 abbrev: "WIMSE Workload Credentials"
@@ -318,6 +319,7 @@ Verification of a WIT follows {{RFC7515}} and the JWT best practices in {{I-D.ie
 * The `typ` JOSE header parameter conveys a media type of `wit+jwt`.
 * The JWS signature is valid under those trust anchors, as described in {{trust-anchors}}.
 * The `cnf` claim is present and contains a `jwk` object with an `alg` member as specified in {{to-wit}}.
+* The exp claim is present and the current time is before it.
 * Additional claims that are not understood are ignored, as specified in {{add-claims}}.
 
 See {{wit-lifetime}} for WIT lifetime considerations.
