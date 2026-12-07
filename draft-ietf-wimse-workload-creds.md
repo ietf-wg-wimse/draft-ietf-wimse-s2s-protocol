@@ -1,4 +1,3 @@
-<img width="470" height="733" alt="image" src="https://github.com/user-attachments/assets/394edc4f-3d32-4134-ae82-c578329b3926" />
 ---
 title: "WIMSE Workload Credentials"
 abbrev: "WIMSE Workload Credentials"
