@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-06T05:54:11.400893+00:00",
+  "timestamp": "2026-12-08T09:53:53.576883+00:00",
   "repo": "ietf-wg-wimse/draft-ietf-wimse-s2s-protocol",
   "labels": [
     {
@@ -28281,6 +28281,32 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 427,
+      "id": "PR_kwDOLJmm788AAAABUyv6FQ",
+      "title": "Workload-creds: add exp check to WIT validation and align WPT wording",
+      "url": "https://github.com/ietf-wg-wimse/draft-ietf-wimse-s2s-protocol/pull/427",
+      "state": "OPEN",
+      "author": "giladHaimov",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "This follows the discussion in #425.\nThe WIT validation list in Section 5.1.3 of the workload credentials draft has no step for exp, although Section 5.1 makes the claim required, so an implementation that follows the list accepts an expired WIT.\n\nWhat changed:\n- draft-ietf-wimse-workload-creds.md: added the step \"The exp claim is present and the current time is before it.\" to the WIT validation list, using the wording agreed in #425.\n- draft-ietf-wimse-wpt.md: the exp step in the WPT validation list now uses the same wording. The sentence about rejecting expiration times unreasonably far in the future is unchanged.\n\nBuild check: kramdown-rfc and xml2rfc are not installed on my machine, so I could not run make. The change is one added line and one reworded line in existing bullet lists, verified by diff.",
+      "createdAt": "2026-12-07T11:22:12Z",
+      "updatedAt": "2026-12-07T11:22:13Z",
+      "baseRepository": "ietf-wg-wimse/draft-ietf-wimse-s2s-protocol",
+      "baseRefName": "main",
+      "baseRefOid": "ae2acf10cc5523dbe66fc9369dac8c1fb8da1534",
+      "headRepository": "giladHaimov/draft-ietf-wimse-s2s-protocol",
+      "headRefName": "fix/425-wit-wpt-exp-check",
+      "headRefOid": "1b8d74d28452c6156a6b89e83b18aca440bdc2bc",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
