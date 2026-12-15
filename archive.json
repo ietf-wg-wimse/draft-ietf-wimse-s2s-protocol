@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T09:53:53.576883+00:00",
+  "timestamp": "2026-12-15T18:24:32.736347+00:00",
   "repo": "ietf-wg-wimse/draft-ietf-wimse-s2s-protocol",
   "labels": [
     {
@@ -28028,7 +28028,7 @@
       "labels": [],
       "body": "Also improved references and changed ES256 to \"SHOULD\"",
       "createdAt": "2026-11-18T18:32:59Z",
-      "updatedAt": "2026-11-20T21:14:22Z",
+      "updatedAt": "2026-12-15T13:23:51Z",
       "baseRepository": "ietf-wg-wimse/draft-ietf-wimse-s2s-protocol",
       "baseRefName": "main",
       "baseRefOid": "1a2ad8c16daa9bddb64c935e81fe88dd67bfe786",
@@ -28239,6 +28239,66 @@
           "createdAt": "2026-11-20T19:57:58Z",
           "updatedAt": "2026-11-20T19:57:58Z",
           "comments": []
+        },
+        {
+          "id": "PRR_kwDOLJmm788AAAABeplISA",
+          "commit": {
+            "abbreviatedOid": "61db36d"
+          },
+          "author": "bc-pi",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-15T13:18:39Z",
+          "updatedAt": "2026-12-15T13:18:39Z",
+          "comments": [
+            {
+              "originalPosition": 195,
+              "body": "I don't want to be over reactive but there's been some news recently about some public key cryptography not being as strong as previously thought. It's mostly rumors and there's not a lot of specifics and might not ever be. If pressed, admitting that I have no actual insight into anything, my guess is that it'll eventually be revealed to be an order of 2^(n/3) attack on all ECC where n is the bit size of the curve. But who really knows?\n\nMaybe it's all just rumors and it'll turn out to be a big nothing burger.  But there are multi-trillion dollar companies and nation-state security agencies currently making hugely expensive changes that are impacting the entire internet based on the rumors. \n\nIt seems like not a great time to be pushing further use of P-256, a [curve considered dead](https://www.int08h.com/post/p-256-obituary/) by many, especially for things like signature on the WIT that is effectively from a trust anchor. \n\nP-384 seems to be quite fashionable right now. That doesn't seem like necessarily the wrong train to hitch our horseless carriage to in these uncertain times. \n\n```suggestion\nBoth the JOSE header `alg` parameter and the `cnf.jwk.alg` member MUST identify asymmetric digital signature algorithms from the IANA JOSE Algorithms registry {{?IANA.JOSE.ALGS=IANA.jose_web-signature-encryption-algorithms}} established by {{!JWA=RFC7518}}. The presented proof MUST be produced with the algorithm specified in `cnf.jwk.alg`. To promote interoperability, the `ES384` signing algorithm SHOULD be supported by general purpose implementations of this document unless local policy prevents use of this algorithm.\n```",
+              "createdAt": "2026-12-15T13:18:39Z",
+              "updatedAt": "2026-12-15T13:18:39Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOLJmm788AAAABepoZpg",
+          "commit": {
+            "abbreviatedOid": "61db36d"
+          },
+          "author": "bc-pi",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-15T13:21:34Z",
+          "updatedAt": "2026-12-15T13:21:35Z",
+          "comments": [
+            {
+              "originalPosition": 195,
+              "body": "But, as a wise man once said about MTI-esque statements, \"I don\u2019t think we should. MTIs do not age well.\" \n\n```suggestion\nBoth the JOSE header `alg` parameter and the `cnf.jwk.alg` member MUST identify asymmetric digital signature algorithms from the IANA JOSE Algorithms registry {{?IANA.JOSE.ALGS=IANA.jose_web-signature-encryption-algorithms}} established by {{!JWA=RFC7518}}. The presented proof MUST be produced with the algorithm specified in `cnf.jwk.alg`.\n```",
+              "createdAt": "2026-12-15T13:21:34Z",
+              "updatedAt": "2026-12-15T13:21:35Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOLJmm788AAAABcobimw",
+          "commit": {
+            "abbreviatedOid": "61db36d"
+          },
+          "author": "arndt-s",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-07T06:07:47Z",
+          "updatedAt": "2026-12-15T13:23:50Z",
+          "comments": [
+            {
+              "originalPosition": 175,
+              "body": "Question: From what I can see the only remaining reference to `rfc8725bis` is here, where it's just justifying the explicit typing. Is this needed or can we just drop it? ",
+              "createdAt": "2026-12-07T06:07:47Z",
+              "updatedAt": "2026-12-15T13:23:50Z"
+            }
+          ]
         }
       ]
     },
