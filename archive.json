@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-15T18:24:32.736347+00:00",
+  "timestamp": "2026-12-20T03:43:49.747736+00:00",
   "repo": "ietf-wg-wimse/draft-ietf-wimse-s2s-protocol",
   "labels": [
     {
@@ -6941,6 +6941,22 @@
           "updatedAt": "2026-12-05T10:39:21Z"
         }
       ]
+    },
+    {
+      "number": 428,
+      "id": "I_kwDOLJmm788AAAABptTD1g",
+      "title": "wpt: WPT validation list should require rejecting a WPT containing `tth` when no `Txn-Token` is present",
+      "url": "https://github.com/ietf-wg-wimse/draft-ietf-wimse-s2s-protocol/issues/428",
+      "state": "OPEN",
+      "author": "moli-green",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "hi.\n\nIn `draft-ietf-wimse-wpt` (Section 2, WPT validation list), the validation rule for `oth` explicitly handles the reverse case\u2014if `oth` is present in the WPT, all referenced tokens must be present and verified, and otherwise the WPT MUST be rejected:\n\n> * If the `oth` claim is present, verify the hashes of all tokens listed in the `oth` claim per the default behavior defined in Section 2 or as specified by an application specific profile. If the `oth` claim contains entries that are not understood by the recipient, the WPT MUST be rejected.\n\nHowever, the bullet for `tth` just above it only states the forward direction:\n\n> * If presented in conjunction with a Txn-Token, the value of the `tth` claim matches the hash of that token's value.\n\n### Concern\n\nIf a recipient implements this checklist literally and accepts both user-scoped requests (with a `Txn-Token`) and workload-only requests (without a `Txn-Token`), an intermediary or middlebox (as discussed in Section 3.3) could strip the `Txn-Token` header from a request whose WPT contains `tth`. Because no `Txn-Token` is present in the received request, the `tth` check would be skipped and the WPT would still validate\u2014silently dropping the end-user authorization context bound by the caller.\n\n### Suggested fix\n\nAlign the `tth` validation bullet with `oth` by explicitly requiring the reverse check as well, for example:\n\n> * If presented in conjunction with a Txn-Token, the `tth` claim MUST be present and match the hash of that token's value. Conversely, if the `tth` claim is present in the WPT, a corresponding `Txn-Token` MUST be present in the request and its hash MUST match the `tth` claim; otherwise, the WPT MUST be rejected.",
+      "createdAt": "2026-12-18T03:47:22Z",
+      "updatedAt": "2026-12-18T03:47:22Z",
+      "closedAt": null,
+      "comments": []
     }
   ],
   "pulls": [
