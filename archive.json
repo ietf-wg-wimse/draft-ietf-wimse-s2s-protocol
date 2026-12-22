@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-20T03:43:49.747736+00:00",
+  "timestamp": "2026-12-22T05:38:29.226984+00:00",
   "repo": "ietf-wg-wimse/draft-ietf-wimse-s2s-protocol",
   "labels": [
     {
@@ -6957,6 +6957,30 @@
       "updatedAt": "2026-12-18T03:47:22Z",
       "closedAt": null,
       "comments": []
+    },
+    {
+      "number": 429,
+      "id": "I_kwDOLJmm788AAAABqhMMJw",
+      "title": "http-signature: examples verify; two timestamp inconsistencies",
+      "url": "https://github.com/ietf-wg-wimse/draft-ietf-wimse-s2s-protocol/issues/429",
+      "state": "CLOSED",
+      "author": "frostyhand",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "I checked the four signed messages in the HTTP-Sig examples (Section \"Example Requests and Responses\") with an RFC 9421 verifier I wrote separately from the draft's tooling. All four signatures verify (three Ed25519, one ES256), all three Content-Digest values match their bodies, and both responses carry the right `wimse-req-nonce`.\n\nTwo small things in the timestamps, in case the examples get regenerated for the next revision:\n\n1. In three of the four messages the signature is created before the WIT that carries its key was issued: `created=1789405135`, while svcB's WIT has `iat=1789405137` and svcC's has `iat=1789405139`. A verifier that checks `created` against the WIT's `iat` would reject them.\n2. Each signature's `expires` equals its WIT's `exp` (1789405435, 437, 439), so the signature and the WIT have the same 5 minute lifetime. The text says the signature lifetime is \"typically much shorter than the WIT's lifetime\".\n\nNeither affects the signatures themselves. Happy to send a PR with regenerated values if that helps.",
+      "createdAt": "2026-12-21T04:48:36Z",
+      "updatedAt": "2026-12-21T23:45:05Z",
+      "closedAt": "2026-12-21T23:45:05Z",
+      "comments": [
+        {
+          "author": "yaronf",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you for the verification. I don't think we need to spend time on the timestamps, in any case the draft's text is what counts.",
+          "createdAt": "2026-12-21T23:45:05Z",
+          "updatedAt": "2026-12-21T23:45:05Z"
+        }
+      ]
     }
   ],
   "pulls": [
